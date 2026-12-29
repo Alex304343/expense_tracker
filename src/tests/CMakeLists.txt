@@ -5,7 +5,7 @@ add_executable(tests
 )
 
 target_link_libraries(tests PRIVATE
-    Project::calc
+    Project::repository
     Project::warnings
     GTest::gtest_main
 )
