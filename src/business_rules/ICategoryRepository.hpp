@@ -19,7 +19,7 @@ class ICategoryRepository {
 
     // --- Категории ---
     virtual std::int64_t addCategory(const std::string& name) = 0;
-    virtual bool removeCategory(std::int64_t category_id) = 0;
+    virtual void removeCategory(std::int64_t category_id) = 0;
     virtual std::vector<Category> getAllCategories() const = 0;
 };
 }  // namespace domain

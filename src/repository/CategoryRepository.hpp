@@ -22,7 +22,7 @@ class CategoryRepository : public domain::ICategoryRepository {
 
     // --- Категории ---
     std::int64_t addCategory(const std::string& name) override;
-    bool removeCategory(std::int64_t category_id) override;
+    void removeCategory(std::int64_t category_id) override;
     std::vector<domain::Category> getAllCategories() const override;
 
    private:

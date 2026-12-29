@@ -1,7 +1,9 @@
 #include "CategoryRepository.hpp"
 
 #include <SQLiteCpp/SQLiteCpp.h>
+#include <sqlite3.h>
 
+#include "business_rules/Models.hpp"
 #include "business_rules/errors.hpp"
 
 namespace repository {
@@ -12,37 +14,45 @@ std::int64_t CategoryRepository::addCategory(const std::string& name) {
                                 "INSERT INTO categories (name) "
                                 "VALUES (?) ");
 
-        query.bind(name);
+        query.bind(1, name);
         query.exec();
 
     } catch (const SQLite::Exception& e) {
-        if (e.getExtendedErrorCode() == SQLITE_CONSTRAINT_FOREIGNKEY)
-            throw domain::CategoryNotFound("Category does not exist");
+        if (e.getExtendedErrorCode() == SQLITE_CONSTRAINT_UNIQUE)
+            throw domain::CategoryAlreadyExists(name);
 
-        throw StorageError(e.what());
+        throw domain::StorageError(e.what());
     }
 }
-bool removeCategory(std::int64_t category_id) {}
-std::vector<domain::Category> getAllCategories() const {}
+void CategoryRepository::removeCategory(std::int64_t category_id) {
+    try {
+        SQLite::Statement query(db_, "DELETE FROM categories WHERE id = ?;");
+        query.bind(1, category_id);
+        if (query.exec() == 0)
+            throw domain::CategoryNotFound(category_id);
+
+    } catch (const SQLite::Exception& e) {
+        throw domain::StorageError(e.what());
+    }
+}
+
+std::vector<domain::Category> CategoryRepository::getAllCategories() const {
+    try {
+        SQLite::Statement query(db_,
+                                "SELECT id, name FROM categories ORDER BY id;");
+
+        std::vector<domain::Category> categories;
+        while (query.executeStep()) {
+            categories.push_back(domain::Category{
+                query.getColumn(0).getInt64(),
+                query.getColumn(1).getString(),
+            });
+        }
+        return categories;
+
+    } catch (const SQLite::Exception& e) {
+        throw domain::StorageError(e.what());
+    }
+}
 
 }  // namespace repository
-
-void BudgetRepository::setBudgetLimit(std::int64_t limit_amount) {
-    SQLite::Statement query(
-        db_,
-        "INSERT INTO budget (id, limit_amount) "
-        "VALUES (1, ?) "
-        "ON CONFLICT(id) DO UPDATE SET limit_amount = excluded.limit_amount;");
-
-    query.bind(1, limit_amount);
-    query.exec();
-}
-
-std::optional<std::int64_t> BudgetRepository::getBudgetLimit() const {
-    SQLite::Statement query(db_,
-                            "SELECT limit_amount FROM budget WHERE id = 1;");
-
-    if (query.executeStep())
-        return query.getColumn(0).getInt64();
-    return std::nullopt;
-}
