@@ -17,12 +17,12 @@ clean:
 	cmake -E rm -rf build
 
 build-test-debug:
-	cmake --preset debug
-	cmake --build --preset debug --target calc_tests -j
+	cmake --preset test-debug
+	cmake --build --preset test-debug --target tests -j
 
 build-test-release:
-	cmake --preset release
-	cmake --build --preset release --target calc_tests -j
+	cmake --preset test-release
+	cmake --build --preset test-release --target tests -j
 
 build-debug:
 	cmake --preset debug
@@ -33,10 +33,10 @@ build-release:
 	cmake --build --preset release --target app -j
 
 run-test-debug: build-test-debug
-	ctest --preset debug
+	ctest --preset test-debug
 
 run-test-release: build-test-release
-	ctest --preset release
+	ctest --preset test-release
 
 run-debug: build-debug
 	./build/debug/src/app

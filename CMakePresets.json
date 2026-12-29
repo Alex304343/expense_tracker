@@ -6,15 +6,35 @@
             "displayName": "Debug Build",
             "binaryDir": "${sourceDir}/build/debug",
             "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Debug"
+                "CMAKE_BUILD_TYPE": "Debug",
+                "BUILD_TESTS": "OFF"
             }
         },
         {
             "name": "release",
-            "displayName": "Release Build (no logging)",
+            "displayName": "Release Build",
             "binaryDir": "${sourceDir}/build/release",
             "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Release"
+                "CMAKE_BUILD_TYPE": "Release",
+                "BUILD_TESTS": "OFF"
+            }
+        },
+        {
+            "name": "test-debug",
+            "displayName": "Debug Tests Build",
+            "binaryDir": "${sourceDir}/build/test-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "BUILD_TESTS": "ON"
+            }
+        },
+        {
+            "name": "test-release",
+            "displayName": "Release Tests Build",
+            "binaryDir": "${sourceDir}/build/test-release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "BUILD_TESTS": "ON"
             }
         }
     ],
@@ -26,19 +46,27 @@
         {
             "name": "release",
             "configurePreset": "release"
+        },
+        {
+            "name": "test-debug",
+            "configurePreset": "test-debug"
+        },
+        {
+            "name": "test-release",
+            "configurePreset": "test-release"
         }
     ],
     "testPresets": [
         {
-            "name": "debug",
-            "configurePreset": "debug",
+            "name": "test-debug",
+            "configurePreset": "test-debug",
             "output": {
                 "outputOnFailure": true
             }
         },
         {
-            "name": "release",
-            "configurePreset": "release",
+            "name": "test-release",
+            "configurePreset": "test-release",
             "output": {
                 "outputOnFailure": true
             }

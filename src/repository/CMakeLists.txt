@@ -5,11 +5,12 @@ add_library(Project::repository ALIAS repository)
 
 target_sources(repository
     PRIVATE
-        exmple.cpp
+        BudgetRepository.cpp
     PUBLIC
         FILE_SET HEADERS
         BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/.. # чтобы писать #include "repository/example.hpp
         FILES
+            BudgetRepository.hpp
             IBudgetRepository.hpp
             ICategoryRepository.hpp
             IExpenseRepository.hpp
@@ -19,5 +20,6 @@ target_sources(repository
 target_link_libraries(repository 
     PRIVATE 
         Project::warnings 
+    PUBLIC
         SQLiteCpp
 )
