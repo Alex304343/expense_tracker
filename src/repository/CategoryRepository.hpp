@@ -3,7 +3,6 @@
 #include <SQLiteCpp/SQLiteCpp.h>
 
 #include <cstdint>
-#include <optional>
 #include <string>
 #include <vector>
 
@@ -13,7 +12,7 @@
 namespace repository {
 class CategoryRepository : public domain::ICategoryRepository {
    public:
-    CategoryRepository(SQLite::Database& db) : db_(db) {}
+    explicit CategoryRepository(SQLite::Database& db) : db_(db) {}
     ~CategoryRepository() override = default;
     CategoryRepository(const CategoryRepository&) = delete;
     CategoryRepository& operator=(const CategoryRepository&) = delete;

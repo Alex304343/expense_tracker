@@ -11,7 +11,12 @@ struct StorageError : std::runtime_error {
 
 struct CategoryAlreadyExists : StorageError {
     explicit CategoryAlreadyExists(const std::string& name)
-            : StorageError("Категория '" + name + "' не существует") {}
+            : StorageError("Категория '" + name + "' уже существует") {}
+};
+
+struct InvalidCategoryName : StorageError {
+    explicit InvalidCategoryName(const std::string& name)
+            : StorageError("Некорректное имя категории: '" + name + "'") {}
 };
 
 struct CategoryNotFound : StorageError {

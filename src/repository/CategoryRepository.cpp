@@ -3,7 +3,6 @@
 #include <SQLiteCpp/SQLiteCpp.h>
 #include <sqlite3.h>
 
-#include "business_rules/Models.hpp"
 #include "business_rules/errors.hpp"
 
 namespace repository {
@@ -12,14 +11,18 @@ std::int64_t CategoryRepository::addCategory(const std::string& name) {
     try {
         SQLite::Statement query(db_,
                                 "INSERT INTO categories (name) "
-                                "VALUES (?) ");
+                                "VALUES (?);");
 
         query.bind(1, name);
         query.exec();
+        return db_.getLastInsertRowid();
 
     } catch (const SQLite::Exception& e) {
-        if (e.getExtendedErrorCode() == SQLITE_CONSTRAINT_UNIQUE)
+        const int err = e.getExtendedErrorCode();
+        if (err == SQLITE_CONSTRAINT_UNIQUE)
             throw domain::CategoryAlreadyExists(name);
+        if (err == SQLITE_CONSTRAINT_CHECK)
+            throw domain::InvalidCategoryName(name);
 
         throw domain::StorageError(e.what());
     }
