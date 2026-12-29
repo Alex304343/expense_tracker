@@ -7,14 +7,14 @@
 
 #include "Models.hpp"
 
-class IRepository {
+class ICategoryRepository {
    public:
-    IRepository() = default;
-    virtual ~IRepository() = default;
-    IRepository(const IRepository&) = delete;
-    IRepository& operator=(const IRepository&) = delete;
-    IRepository(IRepository&&) = delete;
-    IRepository& operator=(IRepository&&) = delete;
+    ICategoryRepository() = default;
+    virtual ~ICategoryRepository() = default;
+    ICategoryRepository(const ICategoryRepository&) = delete;
+    ICategoryRepository& operator=(const ICategoryRepository&) = delete;
+    ICategoryRepository(ICategoryRepository&&) = delete;
+    ICategoryRepository& operator=(ICategoryRepository&&) = delete;
 
     // --- Категории ---
     virtual std::int64_t addCategory(const std::string& name) = 0;

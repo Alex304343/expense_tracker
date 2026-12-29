@@ -4,14 +4,14 @@
 #include <optional>
 
 
-class IRepository {
+class IBudgetRepository {
    public:
-    IRepository() = default;
-    virtual ~IRepository() = default;
-    IRepository(const IRepository&) = delete;
-    IRepository& operator=(const IRepository&) = delete;
-    IRepository(IRepository&&) = delete;
-    IRepository& operator=(IRepository&&) = delete;
+    IBudgetRepository() = default;
+    virtual ~IBudgetRepository() = default;
+    IBudgetRepository(const IBudgetRepository&) = delete;
+    IBudgetRepository& operator=(const IBudgetRepository&) = delete;
+    IBudgetRepository(IBudgetRepository&&) = delete;
+    IBudgetRepository& operator=(IBudgetRepository&&) = delete;
 
     // --- Бюджет ---
     virtual void setBudgetLimit(std::int64_t limit_amount) = 0;
