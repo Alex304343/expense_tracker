@@ -6,6 +6,7 @@
 
 #include "Models.hpp"
 
+namespace repository {
 class IExpenseRepository {
    public:
     IExpenseRepository() = default;
@@ -24,3 +25,4 @@ class IExpenseRepository {
     virtual std::vector<Expense> getExpensesByCategory(
         std::int64_t category_id) const = 0;
 };
+}  // namespace repository

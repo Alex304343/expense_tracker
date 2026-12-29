@@ -2,6 +2,7 @@
 #include <cstdint>
 #include <string>
 
+namespace repository {
 struct Category {
     std::int64_t id = 0;
     std::string name;
@@ -15,3 +16,4 @@ struct Expense {
     std::string description;
     std::chrono::system_clock::time_point created_at;
 };
+}  // namespace repository
