@@ -4,7 +4,7 @@ class ConsoleUI {
    public:
     explicit ConsoleUI(std::ostream& out = std::cout,
                        std::istream& in = std::cin)
-            : in_(in), out_(out_) {};
+            : out_(out), in_(in) {};
 
     ~ConsoleUI() = default;
 

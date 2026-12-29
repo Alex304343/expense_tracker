@@ -5,11 +5,11 @@
 #include <cstdint>
 #include <optional>
 
-#include "IBudgetRepository.hpp"
+#include "business_rules/IBudgetRepository.hpp"
 
 namespace repository {
 
-class BudgetRepository : public IBudgetRepository {
+class BudgetRepository : public domain::IBudgetRepository {
    public:
     explicit BudgetRepository(SQLite::Database& db) : db_(db) {}
     ~BudgetRepository() override = default;

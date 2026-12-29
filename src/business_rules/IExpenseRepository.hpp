@@ -6,7 +6,7 @@
 
 #include "Models.hpp"
 
-namespace repository {
+namespace domain {
 class IExpenseRepository {
    public:
     IExpenseRepository() = default;
@@ -25,4 +25,4 @@ class IExpenseRepository {
     virtual std::vector<Expense> getExpensesByCategory(
         std::int64_t category_id) const = 0;
 };
-}  // namespace repository
+}  // namespace domain

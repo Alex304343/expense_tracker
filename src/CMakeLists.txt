@@ -1,4 +1,4 @@
-#add_subdirectory(business_rules)
+add_subdirectory(business_rules)
 add_subdirectory(repository)
 #add_subdirectory(ui)
 

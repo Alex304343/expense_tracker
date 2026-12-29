@@ -2,7 +2,7 @@
 
 #include <cstdint>
 #include <optional>
-namespace repository {
+namespace domain {
 class IBudgetRepository {
    public:
     IBudgetRepository() = default;
@@ -16,4 +16,4 @@ class IBudgetRepository {
     virtual void setBudgetLimit(std::int64_t limit_amount) = 0;
     virtual std::optional<std::int64_t> getBudgetLimit() const = 0;
 };
-}  // namespace repository
+}  // namespace domain

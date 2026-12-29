@@ -10,7 +10,7 @@
 #include <sstream>
 #include <string>
 
-#include "repository/IBudgetRepository.hpp"
+#include "business_rules/IBudgetRepository.hpp"
 
 #ifndef INIT_SQL_PATH
 #error "INIT_SQL_PATH is not defined in CMakeLists.txt"
@@ -185,7 +185,7 @@ TEST_F(BudgetRepositoryTest, LimitPersistsAcrossRepositoryInstances) {
 }
 
 TEST_F(BudgetRepositoryTest, WorksThroughIBudgetRepositoryInterface) {
-    repository::IBudgetRepository& interface_ref = repo_;
+    domain::IBudgetRepository& interface_ref = repo_;
 
     EXPECT_EQ(interface_ref.getBudgetLimit(), std::nullopt);
     interface_ref.setBudgetLimit(420000);

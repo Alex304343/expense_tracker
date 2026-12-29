@@ -7,7 +7,7 @@
 
 #include "Models.hpp"
 
-namespace repository {
+namespace domain {
 class ICategoryRepository {
    public:
     ICategoryRepository() = default;
@@ -22,4 +22,4 @@ class ICategoryRepository {
     virtual bool removeCategory(std::int64_t category_id) = 0;
     virtual std::vector<Category> getAllCategories() const = 0;
 };
-}  // namespace repository
+}  // namespace domain

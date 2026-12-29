@@ -10,6 +10,7 @@ target_compile_definitions(tests PRIVATE
 )
 
 target_link_libraries(tests PRIVATE
+    Project::business_rules
     Project::repository
     Project::warnings
     GTest::gtest_main
