@@ -7,12 +7,14 @@ target_sources(repository
     PRIVATE
         BudgetRepository.cpp
         CategoryRepository.cpp
+        ExpenseRepository.cpp
     PUBLIC
         FILE_SET HEADERS
         BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/.. # чтобы писать #include "repository/example.hpp"
         FILES
             BudgetRepository.hpp
             CategoryRepository.hpp
+            ExpenseRepository.hpp
 )
 
 target_link_libraries(repository 
