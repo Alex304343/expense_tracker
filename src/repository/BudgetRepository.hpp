@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <optional>
 
-#include "business_rules/IBudgetRepository.hpp"
+#include "business_rules/repositories/IBudgetRepository.hpp"
 
 namespace repository {
 

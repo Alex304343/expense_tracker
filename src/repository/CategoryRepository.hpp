@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-#include "business_rules/ICategoryRepository.hpp"
+#include "business_rules/repositories/ICategoryRepository.hpp"
 #include "business_rules/Models.hpp"
 
 namespace repository {

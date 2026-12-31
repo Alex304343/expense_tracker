@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-#include "Models.hpp"
+#include "business_rules/Models.hpp"
 
 namespace domain {
 class IExpenseRepository {

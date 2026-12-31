@@ -10,7 +10,7 @@
 #include <sstream>
 #include <string>
 
-#include "business_rules/IBudgetRepository.hpp"
+#include "business_rules/repositories/IBudgetRepository.hpp"
 
 #ifndef INIT_SQL_PATH
 #error "INIT_SQL_PATH is not defined in CMakeLists.txt"
