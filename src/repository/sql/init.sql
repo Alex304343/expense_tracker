@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS expenses (
     amount      INTEGER NOT NULL CHECK (amount > 0), -- копейки
     category_id INTEGER NOT NULL DEFAULT 1 REFERENCES categories(id) ON DELETE SET DEFAULT,
     description TEXT NOT NULL CHECK (trim(description) <> ''),
-    created_at  TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+    created_at  TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
 CREATE TABLE IF NOT EXISTS budget (

@@ -27,4 +27,15 @@ struct CategoryNotFound : StorageError {
             : StorageError("Категория с id " + std::to_string(id) +
                            " не существует") {}
 };
+
+struct InvalidExpenseData : StorageError {
+    explicit InvalidExpenseData(const std::string& details)
+            : StorageError("Некорректные данные расхода: " + details) {}
+};
+
+struct ExpenseNotFound : StorageError {
+    explicit ExpenseNotFound(std::int64_t id)
+            : StorageError("Расход с id " + std::to_string(id) +
+                           " не существует") {}
+};
 }  // namespace domain

@@ -3,13 +3,14 @@
 #include <SQLiteCpp/SQLiteCpp.h>
 
 #include <cstdint>
-#include <optional>
+#include <string>
+#include <vector>
 
-#include "business_rules/Models.hpp"
 #include "business_rules/IExpenseRepository.hpp"
+#include "business_rules/Models.hpp"
 
 namespace repository {
-class ExpenseRepository : public domain::IExpenseRepository{
+class ExpenseRepository : public domain::IExpenseRepository {
    public:
     explicit ExpenseRepository(SQLite::Database& db) : db_(db) {}
     ~ExpenseRepository() override = default;
@@ -20,7 +21,7 @@ class ExpenseRepository : public domain::IExpenseRepository{
 
     // --- Расходы ---
     domain::Expense addExpense(std::int64_t amount, std::int64_t category_id,
-                            const std::string& description) override;
+                               const std::string& description) override;
 
     void removeExpense(std::int64_t expense_id) override;
 

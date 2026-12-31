@@ -4,6 +4,7 @@ find_package(SQLiteCpp 3.3.1 REQUIRED)
 add_executable(tests
     BudgetRepository_test.cpp
     CategoryRepository_test.cpp
+    ExpenseRepository_test.cpp
 )
 
 target_compile_definitions(tests PRIVATE
