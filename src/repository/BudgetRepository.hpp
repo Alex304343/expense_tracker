@@ -20,7 +20,7 @@ class BudgetRepository : public domain::IBudgetRepository {
 
     // --- Бюджет ---
     void setLimit(std::int64_t limit_amount) override;
-    std::optional<std::int64_t> getBudgetLimit() const override;
+    std::optional<std::int64_t> getLimit() const override;
     void clearLimit() override;
 
    private:

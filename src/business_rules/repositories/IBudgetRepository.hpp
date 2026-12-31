@@ -15,6 +15,6 @@ class IBudgetRepository {
     // --- Бюджет ---
     virtual void setLimit(std::int64_t limit_amount) = 0;
     virtual void clearLimit() = 0;
-    virtual std::optional<std::int64_t> getBudgetLimit() const = 0;
+    virtual std::optional<std::int64_t> getLimit() const = 0;
 };
 }  // namespace domain

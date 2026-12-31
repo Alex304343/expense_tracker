@@ -27,7 +27,7 @@ void BudgetRepository::clearLimit() {
     }
 }
 
-std::optional<std::int64_t> BudgetRepository::getBudgetLimit() const {
+std::optional<std::int64_t> BudgetRepository::getLimit() const {
     SQLite::Statement query(db_,
                             "SELECT limit_amount FROM budget WHERE id = 1;");
 

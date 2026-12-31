@@ -53,7 +53,7 @@ class BudgetRepositoryTest : public ::testing::Test {
 
 TEST_F(BudgetRepositoryTest, GetBudgetLimitReturnsNulloptWhenNotSet) {
     EXPECT_EQ(countBudgetRows(), std::int64_t{0});
-    EXPECT_EQ(repo_.getBudgetLimit(), std::nullopt);
+    EXPECT_EQ(repo_.getLimit(), std::nullopt);
 }
 
 TEST_F(BudgetRepositoryTest, SetBudgetLimitPersistsRowWithIdOne) {
@@ -76,7 +76,7 @@ TEST_F(BudgetRepositoryTest, GetBudgetLimitReadsExistingRowWithIdOne) {
     insert.bind(1, kLimit);
     insert.exec();
 
-    const std::optional<std::int64_t> result = repo_.getBudgetLimit();
+    const std::optional<std::int64_t> result = repo_.getLimit();
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, kLimit);
 }
@@ -86,7 +86,7 @@ TEST_F(BudgetRepositoryTest, SetAndGetBudgetLimit) {
 
     repo_.setLimit(kLimit);
 
-    const std::optional<std::int64_t> result = repo_.getBudgetLimit();
+    const std::optional<std::int64_t> result = repo_.getLimit();
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, kLimit);
 }
@@ -96,7 +96,7 @@ TEST_F(BudgetRepositoryTest, SetBudgetLimitOverwritesExistingValue) {
     repo_.setLimit(1200000);
 
     EXPECT_EQ(countBudgetRows(), std::int64_t{1});
-    const std::optional<std::int64_t> result = repo_.getBudgetLimit();
+    const std::optional<std::int64_t> result = repo_.getLimit();
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::int64_t{1200000});
 }
@@ -107,7 +107,7 @@ TEST_F(BudgetRepositoryTest, SetBudgetLimitMultipleUpdatesKeepLastValue) {
     repo_.setLimit(750);
 
     EXPECT_EQ(countBudgetRows(), std::int64_t{1});
-    const std::optional<std::int64_t> result = repo_.getBudgetLimit();
+    const std::optional<std::int64_t> result = repo_.getLimit();
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::int64_t{750});
 }
@@ -119,7 +119,7 @@ TEST_F(BudgetRepositoryTest, SetBudgetLimitToSameValueIsIdempotent) {
     repo_.setLimit(kLimit);
 
     EXPECT_EQ(countBudgetRows(), std::int64_t{1});
-    const std::optional<std::int64_t> result = repo_.getBudgetLimit();
+    const std::optional<std::int64_t> result = repo_.getLimit();
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, kLimit);
 }
@@ -127,7 +127,7 @@ TEST_F(BudgetRepositoryTest, SetBudgetLimitToSameValueIsIdempotent) {
 TEST_F(BudgetRepositoryTest, SetBudgetLimitAcceptsMinimumPositiveValue) {
     repo_.setLimit(1);
 
-    const std::optional<std::int64_t> result = repo_.getBudgetLimit();
+    const std::optional<std::int64_t> result = repo_.getLimit();
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::int64_t{1});
 }
@@ -137,20 +137,20 @@ TEST_F(BudgetRepositoryTest, SetBudgetLimitAcceptsInt64Max) {
 
     repo_.setLimit(kMaxLimit);
 
-    const std::optional<std::int64_t> result = repo_.getBudgetLimit();
+    const std::optional<std::int64_t> result = repo_.getLimit();
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, kMaxLimit);
 }
 
 TEST_F(BudgetRepositoryTest, SetBudgetLimitRejectsZeroAndKeepsDbUnchanged) {
     EXPECT_THROW(repo_.setLimit(0), SQLite::Exception);
-    EXPECT_EQ(repo_.getBudgetLimit(), std::nullopt);
+    EXPECT_EQ(repo_.getLimit(), std::nullopt);
     EXPECT_EQ(countBudgetRows(), std::int64_t{0});
 
     repo_.setLimit(100000);
     EXPECT_THROW(repo_.setLimit(0), SQLite::Exception);
 
-    const std::optional<std::int64_t> result = repo_.getBudgetLimit();
+    const std::optional<std::int64_t> result = repo_.getLimit();
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::int64_t{100000});
 }
@@ -166,7 +166,7 @@ TEST_F(BudgetRepositoryTest,
                  SQLite::Exception);
 
     EXPECT_EQ(countBudgetRows(), std::int64_t{1});
-    const std::optional<std::int64_t> result = repo_.getBudgetLimit();
+    const std::optional<std::int64_t> result = repo_.getLimit();
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, kInitialLimit);
 }
@@ -180,7 +180,7 @@ TEST_F(BudgetRepositoryTest, LimitPersistsAcrossRepositoryInstances) {
     }
 
     repository::BudgetRepository reader(db_);
-    const std::optional<std::int64_t> result = reader.getBudgetLimit();
+    const std::optional<std::int64_t> result = reader.getLimit();
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, kLimit);
 }
@@ -192,7 +192,7 @@ TEST_F(BudgetRepositoryTest, ClearLimitDeletesExistingLimit) {
     repo_.clearLimit();
 
     EXPECT_EQ(countBudgetRows(), std::int64_t{0});
-    EXPECT_EQ(repo_.getBudgetLimit(), std::nullopt);
+    EXPECT_EQ(repo_.getLimit(), std::nullopt);
 }
 
 TEST_F(BudgetRepositoryTest, ClearLimitThrowsWhenNotSet) {
@@ -209,7 +209,7 @@ TEST_F(BudgetRepositoryTest, SetLimitWorksAfterClearLimit) {
     repo_.setLimit(750000);
 
     EXPECT_EQ(countBudgetRows(), std::int64_t{1});
-    const std::optional<std::int64_t> result = repo_.getBudgetLimit();
+    const std::optional<std::int64_t> result = repo_.getLimit();
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::int64_t{750000});
 }
@@ -217,15 +217,15 @@ TEST_F(BudgetRepositoryTest, SetLimitWorksAfterClearLimit) {
 TEST_F(BudgetRepositoryTest, WorksThroughIBudgetRepositoryInterface) {
     domain::IBudgetRepository& interface_ref = repo_;
 
-    EXPECT_EQ(interface_ref.getBudgetLimit(), std::nullopt);
+    EXPECT_EQ(interface_ref.getLimit(), std::nullopt);
     interface_ref.setLimit(420000);
 
-    const std::optional<std::int64_t> result = interface_ref.getBudgetLimit();
+    const std::optional<std::int64_t> result = interface_ref.getLimit();
     ASSERT_TRUE(result.has_value());
     EXPECT_EQ(*result, std::int64_t{420000});
 
     interface_ref.clearLimit();
-    EXPECT_EQ(interface_ref.getBudgetLimit(), std::nullopt);
+    EXPECT_EQ(interface_ref.getLimit(), std::nullopt);
 }
 
 TEST(BudgetRepositoryWithoutSchemaTest, ThrowsWhenBudgetTableMissing) {
@@ -235,7 +235,7 @@ TEST(BudgetRepositoryWithoutSchemaTest, ThrowsWhenBudgetTableMissing) {
 
     EXPECT_THROW(repo.setLimit(10000), SQLite::Exception);
     EXPECT_THROW(repo.clearLimit(), domain::StorageError);
-    EXPECT_THROW(static_cast<void>(repo.getBudgetLimit()), SQLite::Exception);
+    EXPECT_THROW(static_cast<void>(repo.getLimit()), SQLite::Exception);
 }
 
 }  // namespace

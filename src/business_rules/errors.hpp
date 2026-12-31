@@ -38,4 +38,24 @@ struct ExpenseNotFound : StorageError {
             : StorageError("Расход с id " + std::to_string(id) +
                            " не существует") {}
 };
+
+struct BudgetLimitNotSet : StorageError {
+    BudgetLimitNotSet() : StorageError("Лимит бюджета не установлен") {}
+};
+
+struct DomainError : std::runtime_error {
+    using std::runtime_error::runtime_error;
+};
+
+struct ValidationError : DomainError {
+    using DomainError::DomainError;
+};
+
+struct InvalidBudgetAmount : ValidationError {
+    explicit InvalidBudgetAmount(std::int64_t amount)
+            : ValidationError("Лимит должен быть больше 0, получено: " +
+                              std::to_string(amount)) {}
+};
+
+
 }  // namespace domain
