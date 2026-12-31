@@ -19,8 +19,9 @@ class BudgetRepository : public domain::IBudgetRepository {
     BudgetRepository& operator=(BudgetRepository&&) = delete;
 
     // --- Бюджет ---
-    void setBudgetLimit(std::int64_t limit_amount) override;
+    void setLimit(std::int64_t limit_amount) override;
     std::optional<std::int64_t> getBudgetLimit() const override;
+    void clearLimit() override;
 
    private:
     SQLite::Database& db_;
