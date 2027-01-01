@@ -7,6 +7,7 @@ add_executable(tests
     CategoryRepository_test.cpp
     CategoryService_test.cpp
     ExpenseRepository_test.cpp
+    ExpenseService_test.cpp
 )
 
 target_compile_definitions(tests PRIVATE

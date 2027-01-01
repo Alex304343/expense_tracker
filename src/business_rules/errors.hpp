@@ -71,4 +71,25 @@ struct ProtectedCategory : DomainError {
             : DomainError("Категорию по умолчанию нельзя удалить") {}
 };
 
+struct InvalidExpenseAmount : ValidationError {
+    explicit InvalidExpenseAmount(std::int64_t amount)
+            : ValidationError(
+                  "Сумма расхода должна быть больше 0, получено: " +
+                  std::to_string(amount)) {}
+};
+
+struct InvalidExpenseDescription : ValidationError {
+    explicit InvalidExpenseDescription()
+            : ValidationError("Описание расхода не должно быть пустым") {}
+
+    explicit InvalidExpenseDescription(const std::string& reason)
+            : ValidationError("Некорректное описание расхода: " + reason) {}
+};
+
+struct InvalidExpenseId : ValidationError {
+    explicit InvalidExpenseId(std::int64_t id)
+            : ValidationError("Некорректный id расхода: " +
+                              std::to_string(id)) {}
+};
+
 }  // namespace domain

@@ -2,6 +2,7 @@
 
 #include <chrono>
 #include <cstdint>
+#include <optional>
 #include <string>
 
 namespace domain {
@@ -32,5 +33,12 @@ struct Expense {
               description(std::move(description)),
               created_at(std::chrono::floor<std::chrono::minutes>(created_at)) {
     }
+};
+struct BudgetStatus {
+    std::optional<std::int64_t> limit;  // nullopt, если лимит не задан
+    std::int64_t spent = 0;
+    std::optional<std::int64_t>
+        difference;            // Разница между лимитом и потраченным
+    bool is_exceeded = false;  // spent > limit
 };
 }  // namespace domain
