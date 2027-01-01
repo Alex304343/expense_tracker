@@ -4,6 +4,7 @@ add_library(Project::business_rules ALIAS business_rules)
 target_sources(business_rules
     PRIVATE
         services/BudgetService.cpp
+        services/CategoryService.cpp
         services/ExpenseService.cpp
 
     PUBLIC
@@ -15,11 +16,12 @@ target_sources(business_rules
             repositories/IBudgetRepository.hpp
             repositories/ICategoryRepository.hpp
             repositories/IExpenseRepository.hpp
-            services/ExpenseService.hpp
             services/BudgetService.hpp
+            services/CategoryService.hpp
+            services/ExpenseService.hpp
 )
 
 target_link_libraries(business_rules
-    INTERFACE
+    PRIVATE
         Project::warnings
 )

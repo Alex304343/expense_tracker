@@ -22,7 +22,7 @@ std::int64_t CategoryRepository::addCategory(const std::string& name) {
         if (err == SQLITE_CONSTRAINT_UNIQUE)
             throw domain::CategoryAlreadyExists(name);
         if (err == SQLITE_CONSTRAINT_CHECK)
-            throw domain::InvalidCategoryName(name);
+            throw domain::InvalidCategoryName(e.what());
 
         throw domain::StorageError(e.what());
     }

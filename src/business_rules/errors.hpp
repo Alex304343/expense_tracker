@@ -14,11 +14,6 @@ struct CategoryAlreadyExists : StorageError {
             : StorageError("Категория '" + name + "' уже существует") {}
 };
 
-struct InvalidCategoryName : StorageError {
-    explicit InvalidCategoryName(const std::string& name)
-            : StorageError("Некорректное имя категории: '" + name + "'") {}
-};
-
 struct CategoryNotFound : StorageError {
     explicit CategoryNotFound(const std::string& name)
             : StorageError("Категория '" + name + "' не существует") {}
@@ -57,5 +52,23 @@ struct InvalidBudgetAmount : ValidationError {
                               std::to_string(amount)) {}
 };
 
+struct InvalidCategory : ValidationError {
+    explicit InvalidCategory(std::int64_t id)
+            : ValidationError("Некорректный id категории: " +
+                              std::to_string(id)) {}
+};
+
+struct InvalidCategoryName : ValidationError {
+    explicit InvalidCategoryName()
+            : ValidationError("Имя категории не должно быть пустым") {}
+
+    explicit InvalidCategoryName(const std::string& reason)
+            : ValidationError("Некорректное имя категории: " + reason) {}
+};
+
+struct ProtectedCategory : DomainError {
+    ProtectedCategory()
+            : DomainError("Категорию по умолчанию нельзя удалить") {}
+};
 
 }  // namespace domain

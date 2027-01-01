@@ -5,6 +5,7 @@ add_executable(tests
     BudgetRepository_test.cpp
     BudgetService_test.cpp
     CategoryRepository_test.cpp
+    CategoryService_test.cpp
     ExpenseRepository_test.cpp
 )
 
